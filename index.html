@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>He SUN | AI Transformation Leader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0ea5e9',
+                        accent: '#8b5cf6',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #0ea5e9; border-radius: 3px; }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6); }
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #0ea5e9; }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes scale-in {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes slide-in-right {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes ripple-out {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+        @keyframes number-tick {
+            0% { transform: translateY(0); }
+            10% { transform: translateY(-2px); }
+            20% { transform: translateY(0); }
+        }
+        @keyframes glow-pulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* === SCROLL ANIMATIONS === */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .animate-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .animate-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .animate-scale {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+        .stagger-3 { transition-delay: 0.3s; }
+        .stagger-4 { transition-delay: 0.4s; }
+        .stagger-5 { transition-delay: 0.5s; }
+        .stagger-6 { transition-delay: 0.6s; }
+
+        /* === UTILITY CLASSES === */
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #06b6d4);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease infinite;
+        }
+
+        .glass {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .glass-strong {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .hero-gradient {
+            background:
+                radial-gradient(ellipse at 30% 20%, rgba(14,165,233,0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 60%, rgba(139,92,246,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(6,182,212,0.06) 0%, transparent 40%);
+        }
+
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(14, 165, 233, 0.12);
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(14,165,233,0.3), rgba(139,92,246,0.3), transparent);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, #0ea5e9, #8b5cf6, #22c55e, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0ea5e9;
+            border: 3px solid #0f172a;
+            box-shadow: 0 0 20px rgba(14,165,233,0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        .metric-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(14,165,233,0.04), transparent);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        .nav-active {
+            color: #0ea5e9 !important;
+        }
+        .nav-active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, #0ea5e9, #8b5cf6);
+            border-radius: 1px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #0ea5e9, #8b5cf6);
+            z-index: 100;
+            transition: width 0.15s;
+        }
+
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === SPECIAL COMPONENTS === */
+        .quote-mark {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.04;
+            line-height: 1;
+            color: white;
+            pointer-events: none;
+        }
+
+        .glow-card {
+            position: relative;
+        }
+        .glow-card::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(14,165,233,0.4), rgba(139,92,246,0.4), rgba(6,182,212,0.4));
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: -1;
+        }
+        .glow-card:hover::before {
+            opacity: 1;
+        }
+
+        .text-shadow-glow {
+            text-shadow: 0 0 40px rgba(14,165,233,0.3);
+        }
+
+        .pattern-dots {
+            background-image: radial-gradient(rgba(14,165,233,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .gradient-border-animated {
+            position: relative;
+            background: #0f172a;
+        }
+        .gradient-border-animated::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(var(--angle, 135deg), #0ea5e9, #8b5cf6, #06b6d4, #0ea5e9);
+            background-size: 300% 300%;
+            border-radius: inherit;
+            z-index: -1;
+            animation: gradient-shift 6s ease infinite;
+        }
+
+        /* Tooltip */
+        .tooltip-trigger {
+            position: relative;
+            cursor: help;
+            border-bottom: 1px dashed rgba(14,165,233,0.4);
+        }
+        .tooltip-trigger:hover .tooltip-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .tooltip-content {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(14,165,233,0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 50;
+            pointer-events: none;
+        }
+        .tooltip-content::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: rgba(14,165,233,0.2);
+        }
+
+        /* Interactive flow diagram */
+        .flow-step {
+            position: relative;
+        }
+        .flow-step::after {
+            content: '';
+            position: absolute;
+            right: -1.5rem;
+            top: 50%;
+            width: 1.5rem;
+            height: 2px;
+            background: linear-gradient(to right, #0ea5e9, transparent);
+        }
+        .flow-step:last-child::after {
+            display: none;
+        }
+
+        /* Typing effect */
+        .typewriter-container {
+            display: inline-block;
+        }
+        .typewriter-text {
+            display: inline;
+        }
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background: #0ea5e9;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink-caret 0.8s step-end infinite;
+        }
+
+        /* Orbit animation for hero */
+        .orbit-ring {
+            position: absolute;
+            border: 1px solid rgba(14,165,233,0.1);
+            border-radius: 50%;
+            animation: spin-slow 30s linear infinite;
+        }
+        .orbit-ring:nth-child(2) {
+            animation-duration: 45s;
+            animation-direction: reverse;
+        }
+        .orbit-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(14,165,233,0.5);
+        }
+
+        /* Skill bar */
+        .skill-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 2px;
+            background: linear-gradient(to right, #0ea5e9, #8b5cf6);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .skill-bar-fill.animate {
+            transform: scaleX(1);
+        }
+
+        /* Card hover effect */
+        .card-spotlight {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-spotlight::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(14,165,233,0.08), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            transform: translate(-50%, -50%);
+        }
+        .card-spotlight:hover::after {
+            opacity: 1;
+        }
+
+        /* Mobile timeline */
+        @media (max-width: 1023px) {
+            .timeline-line {
+                left: 24px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .progress-bar, #particles-canvas, nav { display: none !important; }
+            .glass { background: white !important; border: 1px solid #e5e7eb !important; }
+            body { background: white !important; color: black !important; }
+        }
+    </style>
+</head>
+<body class="bg-darker text-white font-sans overflow-x-hidden">
+
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4">
+            <div class="glass-strong rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-sm group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-primary/20">
+                        HS
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-semibold text-base leading-none block">He SUN</span>
+                        <span class="text-[10px] text-gray-500 font-mono tracking-wider">AI SOLUTION ARCHITECT</span>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#profile" class="nav-link relative text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5">Profile</a>
+                    <a href="#belief" class="nav-link relative text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5">Core Belief</a>
+                    <a href="#execution" class="nav-link relative text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5">Execution</a>
+                    <a href="#e2e" class="nav-link relative text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5">End-to-End</a>
+                    <a href="#value" class="nav-link relative text-sm text-gray-400 hover:text-white transition-colors px-3 py-2 rounded-lg hover:bg-white/5">Value</a>
+                    <div class="w-px h-6 bg-white/10 mx-2"></div>
+                    <a href="#contact" class="px-5 py-2.5 bg-gradient-to-r from-primary to-accent rounded-xl text-sm font-medium hover:shadow-lg hover:shadow-primary/25 transition-all hover:scale-105 active:scale-95">
+                        Let's Talk
+                    </a>
+                </div>
+                <button id="mobileMenuBtn" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle menu">
+                    <svg id="menuIconOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+                    <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="lg:hidden glass-strong rounded-2xl mt-2 p-5 hidden transition-all duration-300">
+                <div class="flex flex-col gap-1">
+                    <a href="#profile" class="mobile-link text-gray-400 hover:text-white hover:bg-white/5 transition-colors py-3 px-4 rounded-xl">Profile</a>
+                    <a href="#belief" class="mobile-link text-gray-400 hover:text-white hover:bg-white/5 transition-colors py-3 px-4 rounded-xl">Core Belief</a>
+                    <a href="#execution" class="mobile-link text-gray-400 hover:text-white hover:bg-white/5 transition-colors py-3 px-4 rounded-xl">Execution</a>
+                    <a href="#e2e" class="mobile-link text-gray-400 hover:text-white hover:bg-white/5 transition-colors py-3 px-4 rounded-xl">End-to-End</a>
+                    <a href="#value" class="mobile-link text-gray-400 hover:text-white hover:bg-white/5 transition-colors py-3 px-4 rounded-xl">Value</a>
+                    <div class="h-px bg-white/5 my-2"></div>
+                    <a href="#contact" class="px-5 py-3 bg-gradient-to-r from-primary to-accent rounded-xl text-sm font-medium text-center hover:shadow-lg transition-all">Let's Talk</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content-wrapper">
+
+        <!-- ==================== HERO SECTION ==================== -->
+        <section id="hero" class="min-h-screen flex items-center justify-center hero-gradient relative pt-20 overflow-hidden">
+            <!-- Decorative orbit rings -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="orbit-ring w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] opacity-30">
+                    <div class="orbit-dot" style="top: 0; left: 50%;"></div>
+                </div>
+                <div class="orbit-ring w-[500px] h-[500px] sm:w-[750px] sm:h-[750px] opacity-20">
+                    <div class="orbit-dot" style="top: 50%; right: 0; background: #8b5cf6; box-shadow: 0 0 10px rgba(139,92,246,0.5);"></div>
+                </div>
+            </div>
+
+            <!-- Gradient blobs -->
+            <div class="absolute top-1/4 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/3 rounded-full blur-3xl"></div>
+
+            <div class="max-w-6xl mx-auto px-6 text-center relative z-10">
+                <!-- Eyebrow badge -->
+                <div style="animation: fadeInUp 0.8s ease-out 0s both;">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full mb-8">
+                        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                        <span class="text-xs sm:text-sm text-gray-400 font-mono tracking-wide">Available for new challenges</span>
+                    </div>
+                </div>
+
+                <h1 class="text-5xl sm:text-7xl lg:text-[5.5rem] font-black leading-[1.05] mb-8 tracking-tight" style="animation: fadeInUp 1s ease-out 0.15s both;">
+                    <span class="block text-white">At the</span>
+                    <span class="gradient-text text-shadow-glow">Intersection</span>
+                    <span class="block text-white">of Business & AI</span>
+                </h1>
+
+                <p class="text-lg sm:text-2xl text-gray-400 max-w-3xl mx-auto mb-6 font-light leading-relaxed" style="animation: fadeInUp 1s ease-out 0.4s both;">
+                    AI-Native Business Process Designer · Zero-to-One Builder
+                </p>
+
+                <!-- Typewriter subtitle -->
+                <div class="h-8 mb-12 flex items-center justify-center" style="animation: fadeInUp 1s ease-out 0.6s both;">
+                    <div class="typewriter-container font-mono text-sm sm:text-base text-primary/80">
+                        <span class="typewriter-text" id="typewriterText"></span>
+                        <span class="typewriter-cursor"></span>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </section>
+
+        <!-- ==================== PROFILE SECTION ==================== -->
+        <section id="profile" class="py-28 sm:py-36 relative">
+            <div class="section-divider mb-28 sm:mb-36"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <!-- Section Header -->
+                <div class="text-center mb-16 sm:mb-20">
+                    <span class="animate-on-scroll inline-flex items-center gap-2 text-primary text-sm font-mono tracking-widest uppercase mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        Who I Am
+                        <span class="w-8 h-px bg-primary"></span>
+                    </span>
+                    <h2 class="animate-on-scroll stagger-1 text-4xl sm:text-5xl lg:text-6xl font-bold">
+                        Not an <span class="relative inline-block"><span class="line-through text-gray-600 decoration-red-500/40">Order-Taker</span></span>
+                    </h2>
+                </div>
+
+                <!-- Identity Statement — Hero Card -->
+                <div class="animate-on-scroll max-w-5xl mx-auto mb-20">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10"></div>
+                        <div class="absolute inset-0 pattern-dots"></div>
+                        <div class="glass rounded-3xl p-8 sm:p-12 relative">
+                            <div class="quote-mark">"</div>
+                            <p class="text-xl sm:text-2xl lg:text-3xl font-light leading-relaxed text-gray-300 relative z-10">
+                                I <span class="text-primary font-semibold">co-define the business outcome</span> with stakeholders,
+                                <span class="text-accent font-semibold">redesign the business process</span> in an AI-native way,
+                                and <span class="text-cyan-400 font-semibold">drive delivery</span> all the way to production.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Background Grid -->
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                    <!-- Education -->
+                    <div class="animate-on-scroll stagger-1 glass rounded-2xl p-8 hover-lift group card-spotlight sm:col-span-2 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                            <svg class="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342" /></svg>
+                        </div>
+                        <h3 class="text-sm font-mono text-primary/60 uppercase tracking-wider mb-3">Education</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="text-lg font-bold">MBA</h4>
+                                <p class="text-gray-400 text-sm">National University of Singapore</p>
+                                <p class="text-gray-600 text-xs font-mono mt-1">2017 – 2020</p>
+                            </div>
+                            <div class="h-px bg-white/5"></div>
+                            <div>
+                                <h4 class="text-lg font-bold">B.S. Information Systems</h4>
+                                <p class="text-gray-400 text-sm">Beijing Technology and Business University</p>
+                                <p class="text-gray-600 text-xs font-mono mt-1">2009 – 2013</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bosch Career -->
+                    <div class="animate-on-scroll stagger-2 glass rounded-2xl p-8 hover-lift group card-spotlight">
+                        <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:bg-green-500/20 transition-colors">
+                            <svg class="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" /></svg>
+                        </div>
+                        <h3 class="text-sm font-mono text-green-400/60 uppercase tracking-wider mb-3">Career</h3>
+                        <h4 class="text-lg font-bold mb-2">Junior Manager Program (JMP) → AI & Automation Solution Architect</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-4">6 Years at Bosch </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 bg-green-500/5 border border-green-500/10 rounded-lg text-xs text-green-400">Solution Design</span>
+                            <span class="px-2.5 py-1 bg-green-500/5 border border-green-500/10 rounded-lg text-xs text-green-400">Project Delivery</span>
+                            <span class="px-2.5 py-1 bg-green-500/5 border border-green-500/10 rounded-lg text-xs text-green-400">Global Teams</span>
+                        </div>
+                    </div>
+
+                    <!-- Startup -->
+                    <div class="animate-on-scroll stagger-3 glass rounded-2xl p-8 hover-lift group card-spotlight">
+                        <div class="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
+                            <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" /></svg>
+                        </div>
+                        <h3 class="text-sm font-mono text-accent/60 uppercase tracking-wider mb-3">Entrepreneurship</h3>
+                        <h4 class="text-lg font-bold mb-2">AI Startup Co-founder</h4>
+                        <p class="text-gray-400 text-sm leading-relaxed">Built during MBA. Landed Fortune Global 500 customer in Indonesia.</p>
+                        <div class="mt-4 p-3 bg-accent/5 rounded-xl border border-accent/10">
+                            <p class="text-accent text-xs font-medium">Zero-to-one</p>
+                        </div>
+                    </div>
+                </div>
+
+<!-- Skill Competencies - Card Style -->
+<div class="animate-on-scroll max-w-4xl mx-auto mt-16">
+    <h3 class="text-sm font-mono text-gray-500 uppercase tracking-wider mb-8 text-center">Core Competencies</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Card 1 -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714a2.25 2.25 0 0 0 .659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 0 1-1.59.659H9.06a2.25 2.25 0 0 1-1.591-.659L5 14.5m14 0V5.846a2.25 2.25 0 0 0-1.397-2.081A47.82 47.82 0 0 0 12 3c-2.12 0-4.184.174-6.103.504A2.25 2.25 0 0 0 4.5 5.846V14.5"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">AI Solution Architecture</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">End-to-end design of AI Solutions from concept to production deployment</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 0 0-3.7-3.7 48.678 48.678 0 0 0-7.324 0 4.006 4.006 0 0 0-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 0 0 3.7 3.7 48.656 48.656 0 0 0 7.324 0 4.006 4.006 0 0 0 3.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3-3 3"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">AI-Native Business Process Redesign</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Transforming workflows to AI-Native Business Process</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">SAP Ecosystem</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">S/4HANA, SAP BTP, SAP AI Hub — deep expertise across the full SAP technology stack</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">Stakeholder Management</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Executive communication and cross-functional alignment from C-suite to engineering</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">Rapid Prototyping & MVP</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">From idea to working prototype in days</p>
+        </div>
+
+        <!-- Card 6 (Bonus) -->
+        <div class="group glass rounded-2xl p-6 border border-white/5 hover:border-primary/30 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5">
+            <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-500">
+                <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558"/>
+                </svg>
+            </div>
+            <h4 class="text-white font-semibold text-sm mb-2">Global Delivery</h4>
+            <p class="text-gray-500 text-xs leading-relaxed">Cross-cultural collaboration across APAC, EMEA with distributed teams</p>
+        </div>
+
+    </div>
+</div>
+            </div>
+        </section>
+
+
+
+        <!-- ==================== EXECUTION SECTION ==================== -->
+        <section id="execution" class="py-28 sm:py-36 relative">
+            <div class="section-divider mb-28 sm:mb-36"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-8">
+                    <span class="animate-on-scroll inline-flex items-center gap-2 text-primary text-sm font-mono tracking-widest uppercase mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        How I Execute
+                        <span class="w-8 h-px bg-primary"></span>
+                    </span>
+                    <h2 class="animate-on-scroll stagger-1 text-4xl sm:text-5xl lg:text-6xl font-bold">
+                        Three <span class="gradient-text">Dates</span>, One Pattern
+                    </h2>
+                </div>
+
+                <!-- Philosophy Badge -->
+                <div class="animate-on-scroll text-center mb-20">
+                    <div class="inline-flex items-center gap-3 px-6 py-3 glass rounded-2xl border border-primary/10">
+                        <svg class="w-5 h-5 text-primary animate-pulse" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                        <span class="text-lg font-medium">Fail fast, fail cheap. <span class="text-gray-500">Just do it.</span></span>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative max-w-5xl mx-auto">
+                    <div class="hidden lg:block timeline-line"></div>
+
+                    <!-- ===== Date 1: May 13 ===== -->
+                    <div class="relative mb-24 lg:mb-36">
+                        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-start">
+                            <div class="animate-left lg:text-right lg:pr-16 mb-8 lg:mb-0">
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-primary/10 border border-primary/20 rounded-full text-primary text-sm font-mono mb-5">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                                    May 13, 2024
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-bold mb-4">The Inflection Point</h3>
+                                <p class="text-gray-400 leading-relaxed text-base sm:text-lg">
+                                    OpenAI released <span class="text-white font-medium">GPT-4o</span> — capable of reasoning across text and vision in real time.
+                                </p>
+                                <p class="text-gray-500 mt-4 leading-relaxed">
+                                    Many people saw a better chatbot. I saw something else:
+                                </p>
+                                <p class="text-primary font-medium mt-2 leading-relaxed">
+                                    Vision capability at that level means enterprise document workflows can be fundamentally redesigned.
+                                </p>
+                            </div>
+                            <!-- Timeline dot -->
+                            <div class="hidden lg:flex absolute left-1/2 top-2 -translate-x-1/2 z-10">
+                                <div class="timeline-dot"></div>
+                            </div>
+                            <div class="animate-right lg:pl-16">
+                                <div class="glass rounded-2xl p-6 sm:p-8 border border-red-500/10 hover:border-red-500/20 transition-colors">
+                                    <div class="flex items-center gap-3 mb-5">
+                                        <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-semibold text-red-400">The Pain Point</h4>
+                                            <p class="text-xs text-gray-600 font-mono">Packaging Spec Management</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                                        Every time a supplier changed packaging specs, someone had to open a PDF, read it, extract data manually, and update SAP material masters.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mt-5">
+                                        <span class="px-3 py-1.5 bg-red-500/10 text-red-400 rounded-lg text-xs font-medium">Thousands of documents</span>
+                                        <span class="px-3 py-1.5 bg-red-500/10 text-red-400 rounded-lg text-xs font-medium">Hundreds of hours</span>
+                                        <span class="px-3 py-1.5 bg-red-500/10 text-red-400 rounded-lg text-xs font-medium">High error rates</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== The Build: June 2024 ===== -->
+                    <div class="relative mb-24 lg:mb-36">
+                        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-start">
+                            <div class="animate-left lg:pr-16 order-2 lg:order-1 mb-8 lg:mb-0">
+                                <div class="glass rounded-2xl p-6 sm:p-8 border border-accent/10 hover:border-accent/20 transition-colors">
+                                    <div class="flex items-center gap-3 mb-5">
+                                        <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" /></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-semibold text-accent">The Build</h4>
+                                            <p class="text-xs text-gray-600 font-mono"></p>
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-400 leading-relaxed text-sm sm:text-base mb-4">
+Personal initiative, zero budget                                    </p>
+                                    <p class="text-white font-semibold text-lg sm:text-xl mb-5">
+                                        I went home, opened my laptop, and built it.
+                                    </p>
+                                    <!-- Code-like flow -->
+                                    <div class="p-4 bg-black/40 rounded-xl font-mono text-xs sm:text-sm text-gray-400 space-y-1 border border-white/5">
+                                        <div><span class="text-gray-600">// Pipeline</span></div>
+                                        <div>PDFs → <span class="text-yellow-400">images</span></div>
+                                        <div>images → <span class="text-primary">GPT-4o vision</span> → <span class="text-accent">structured JSON</span></div>
+                                        <div>JSON → mapped to <span class="text-cyan-400">SAP material master</span></div>
+                                        <div class="pt-2 border-t border-white/5 mt-2">
+                                            <span class="text-green-400">✓</span> Working prototype. 
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="hidden lg:flex absolute left-1/2 top-2 -translate-x-1/2 z-10">
+                                <div class="timeline-dot" style="background: #8b5cf6; box-shadow: 0 0 20px rgba(139,92,246,0.5);"></div>
+                            </div>
+                            <div class="animate-right lg:pl-16 lg:text-left order-1 lg:order-2">
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-accent/10 border border-accent/20 rounded-full text-accent text-sm font-mono mb-5">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                                    June 2024
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-bold mb-4">The Proof</h3>
+                                <p class="text-gray-400 leading-relaxed text-base sm:text-lg">
+                                    Presented to management team with a <span class="text-white font-medium">live demo</span> and clear numbers.
+                                </p>
+                                <div class="mt-8 p-6 glass rounded-2xl border border-primary/10">
+                                    <p class="text-xs text-gray-600 font-mono uppercase tracking-wider mb-2">Projected Annual Savings</p>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-4xl sm:text-5xl font-black text-primary counter" data-target="250000" data-prefix="€" data-suffix="">€0</span>
+                                    </div>
+                                    <p class="text-gray-500 text-sm mt-2">Validated by business stakeholders</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== Date 3: July 5 ===== -->
+                    <div class="relative mb-20">
+                        <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-start">
+                            <div class="animate-left lg:text-right lg:pr-16 mb-8 lg:mb-0">
+                                <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full text-green-400 text-sm font-mono mb-5">
+                                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+                                    July 5, 2024
+                                </div>
+                                <h3 class="text-2xl sm:text-3xl font-bold mb-4">Kick-off <span class="inline-block animate-bounce">⚽</span></h3>
+                                <p class="text-gray-400 leading-relaxed text-base sm:text-lg">
+                                    The day of the UEFA Euro 2024 quarter-final — <span class="text-white font-medium">Spain vs Germany</span> in Stuttgart.
+                                </p>
+                                <p class="text-gray-500 mt-4 leading-relaxed">
+                                    Our General Manager presented my solution to G7.
+                                </p>
+                            </div>
+                            <div class="hidden lg:flex absolute left-1/2 top-2 -translate-x-1/2 z-10">
+                                <div class="timeline-dot" style="background: #22c55e; box-shadow: 0 0 20px rgba(34,197,94,0.5);"></div>
+                            </div>
+                            <div class="animate-right lg:pl-16">
+                                <div class="glass rounded-2xl p-6 sm:p-8 border border-green-500/10 hover:border-green-500/20 transition-colors relative overflow-hidden">
+                                    <div class="absolute top-4 right-4 text-5xl opacity-20 select-none">⚽</div>
+                                    <div class="flex items-center gap-3 mb-5">
+                                        <div class="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-lg font-semibold text-green-400">G7 Response</h4>
+                                            <p class="text-xs text-gray-600 font-mono"></p>
+                                        </div>
+                                    </div>
+                                    <blockquote class="text-lg sm:text-xl text-white font-medium italic mb-6 relative pl-4 border-l-2 border-green-400/30">
+                                        "This is excellent. Move to production immediately."
+                                    </blockquote>
+                                    <div class="border-t border-white/5 pt-5">
+                                        <p class="text-gray-500 text-sm">From new AI model release to MVP:</p>
+                                        <div class="flex items-baseline gap-2 mt-2">
+                                            <span class="text-3xl sm:text-4xl font-black text-green-400">&lt; 2 months</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repeatable Pattern -->
+                <div class="animate-on-scroll max-w-5xl mx-auto mt-24">
+                    <div class="text-center mb-12">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-3">The Repeatable Pattern</h3>
+                        <p class="text-gray-400 text-base sm:text-lg">Every AI project on my resume followed this exact sequence.</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+                        <div class="animate-on-scroll stagger-1 glass rounded-2xl p-5 sm:p-6 text-center hover-lift group border border-white/5 hover:border-primary/20 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary font-bold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">1</div>
+                            <p class="text-xs sm:text-sm text-gray-300 font-medium leading-snug">Spot Technology Inflection</p>
+                        </div>
+                        <div class="animate-on-scroll stagger-2 glass rounded-2xl p-5 sm:p-6 text-center hover-lift group border border-white/5 hover:border-primary/20 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary font-bold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">2</div>
+                            <p class="text-xs sm:text-sm text-gray-300 font-medium leading-snug">Connect to Business Pain</p>
+                        </div>
+                        <div class="animate-on-scroll stagger-3 glass rounded-2xl p-5 sm:p-6 text-center hover-lift group border border-white/5 hover:border-primary/20 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary font-bold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">3</div>
+                            <p class="text-xs sm:text-sm text-gray-300 font-medium leading-snug">Build MVP Fast</p>
+                        </div>
+                        <div class="animate-on-scroll stagger-4 glass rounded-2xl p-5 sm:p-6 text-center hover-lift group border border-white/5 hover:border-primary/20 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary font-bold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">4</div>
+                            <p class="text-xs sm:text-sm text-gray-300 font-medium leading-snug">Prove with Demo & ROI</p>
+                        </div>
+                        <div class="animate-on-scroll stagger-5 glass rounded-2xl p-5 sm:p-6 text-center hover-lift group col-span-2 sm:col-span-1 border border-white/5 hover:border-primary/20 transition-colors">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/20 to-primary/5 text-primary font-bold flex items-center justify-center mx-auto mb-3 group-hover:scale-110 transition-transform">5</div>
+                            <p class="text-xs sm:text-sm text-gray-300 font-medium leading-snug">Production Roadmap</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Projects -->
+                <div class="animate-on-scroll max-w-4xl mx-auto mt-16">
+                    <h3 class="text-center text-sm font-mono text-gray-600 uppercase tracking-widest mb-8">Other Delivered Projects</h3>
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="metric-card glass rounded-2xl p-8 hover-lift text-center border border-white/5">
+                            <div class="text-4xl sm:text-5xl font-black gradient-text mb-3 counter" data-target="50" data-suffix="%">0%</div>
+                            <p class="text-gray-300 text-sm font-medium">Master data effort reduction</p>
+                            <p class="text-gray-600 text-xs mt-2 font-mono">Multi-agent system · SAP integration</p>
+                        </div>
+                        <div class="metric-card glass rounded-2xl p-8 hover-lift text-center border border-white/5">
+                            <div class="text-4xl sm:text-5xl font-black gradient-text mb-3 counter" data-target="30" data-suffix="%">0%</div>
+                            <p class="text-gray-300 text-sm font-medium">Query accuracy improvement</p>
+                            <p class="text-gray-600 text-xs mt-2 font-mono">RAG-based chatbot · Enterprise knowledge</p>
+                        </div>
+                    </div>
+                    <p class="text-center text-gray-600 mt-8 text-sm">All built from zero to one by my own hands, then scaled to production.</p>
+                </div>
+            </div>
+        </section>
+
+                <!-- ==================== VALUE SECTION ==================== -->
+        <section id="value" class="py-28 sm:py-36 relative">
+            <div class="section-divider mb-28 sm:mb-36"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-16 sm:mb-20">
+                    <span class="animate-on-scroll inline-flex items-center gap-2 text-primary text-sm font-mono tracking-widest uppercase mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        What I Bring
+                        <span class="w-8 h-px bg-primary"></span>
+                    </span>
+                    <h2 class="animate-on-scroll stagger-1 text-4xl sm:text-5xl lg:text-6xl font-bold">
+                        Three <span class="gradient-text">Consistent</span> Things
+                    </h2>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto mb-20">
+                    <!-- Value 1 -->
+                    <div class="animate-on-scroll stagger-1 group">
+                        <div class="glass rounded-3xl p-8 sm:p-10 hover-lift h-full border border-white/5 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-cyan-400 opacity-80"></div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold mb-4">Clarity on Value</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                                I translate AI possibilities into business outcomes — <span class="text-white">ROI, cycle time reduction, risk mitigation, quality improvement</span> — and define metrics early, so everyone knows what success looks like.
+                            </p>
+                            <div class="mt-6 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/10 rounded-lg text-xs text-primary font-medium">ROI</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/10 rounded-lg text-xs text-primary font-medium">Cycle Time</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/10 rounded-lg text-xs text-primary font-medium">Risk</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/10 rounded-lg text-xs text-primary font-medium">Quality</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Value 2 -->
+                    <div class="animate-on-scroll stagger-2 group">
+                        <div class="glass rounded-3xl p-8 sm:p-10 hover-lift h-full border border-white/5 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-pink-400 opacity-80"></div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/5 flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7 text-accent" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 0 1-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 0 0 6.16-12.12A14.98 14.98 0 0 0 9.631 8.41m5.96 5.96a14.926 14.926 0 0 1-5.841 2.58m-.119-8.54a6 6 0 0 0-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 0 0-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 0 1-2.448-2.448 14.9 14.9 0 0 1 .06-.312m-2.24 2.39a4.493 4.493 0 0 0-1.757 4.306 4.493 4.493 0 0 0 4.306-1.758M16.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z" /></svg>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold mb-4">Momentum Through Proof</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                                Instead of lengthy debates and concept papers, I build MVPs quickly to <span class="text-white">generate evidence, align stakeholders, and unlock budget</span>.
+                            </p>
+                            <div class="mt-6 p-4 bg-accent/5 rounded-xl border border-accent/10">
+                                <p class="text-accent text-sm font-medium italic">"Working software beats slides — every time."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Value 3 -->
+                    <div class="animate-on-scroll stagger-3 group">
+                        <div class="glass rounded-3xl p-8 sm:p-10 hover-lift h-full border border-white/5 relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-400 to-teal-400 opacity-80"></div>
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500/20 to-green-500/5 flex items-center justify-center mb-7 group-hover:scale-110 transition-transform">
+                                <svg class="w-7 h-7 text-green-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6" /></svg>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold mb-4">Scale Through Systems</h3>
+                            <p class="text-gray-400 leading-relaxed text-sm sm:text-base">
+                                I design for production from day one: <span class="text-white">security, auditability, compliance, monitoring</span>, and seamless integration into standard SAP processes.
+                            </p>
+                            <div class="mt-6 p-4 bg-green-500/5 rounded-xl border border-green-500/10">
+                                <p class="text-green-400 text-sm font-medium">Demo → Enterprise Product</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Impact Statement -->
+                <div class="animate-on-scroll max-w-4xl mx-auto">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary/10 via-accent/10 to-green-500/10"></div>
+                        <div class="absolute inset-0 pattern-dots opacity-30"></div>
+                        <div class="relative p-8 sm:p-12 text-center">
+                            <p class="text-lg sm:text-xl lg:text-2xl font-light text-gray-300 leading-relaxed">
+                                When we deliver measurable impact — <span class="text-primary font-semibold">€250,000 here</span>, <span class="text-accent font-semibold">50% effort reduction there</span> — consistently across multiple value chains, digital department is no longer a <span class="line-through text-gray-600 decoration-red-500/30">support function</span>.
+                            </p>
+                            <p class="text-xl sm:text-2xl lg:text-3xl font-bold gradient-text mt-6">
+                                Digital department becomes a strategic driver of enterprise transformation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+                <!-- ==================== CORE BELIEF SECTION ==================== -->
+        <section id="belief" class="py-28 sm:py-36 relative">
+            <div class="section-divider mb-28 sm:mb-36"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-16 sm:mb-20">
+                    <span class="animate-on-scroll inline-flex items-center gap-2 text-primary text-sm font-mono tracking-widest uppercase mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        Core Belief
+                        <span class="w-8 h-px bg-primary"></span>
+                    </span>
+                    <h2 class="animate-on-scroll stagger-1 text-4xl sm:text-5xl lg:text-6xl font-bold">
+                        AI-<span class="gradient-text">Native</span>,
+                    </h2>
+                    <h2 class="animate-on-scroll stagger-2 text-4xl sm:text-5xl lg:text-6xl font-bold mt-2">
+                        Not AI-<span class="text-gray-600">Added</span>
+                    </h2>
+                </div>
+
+                <!-- Transformation Comparisons -->
+                <div class="max-w-4xl mx-auto space-y-5 mb-20">
+                    <div class="animate-on-scroll stagger-1 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 group hover:border-primary/20 transition-colors">
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="inline-flex items-center gap-1.5 text-red-400/60 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                Before
+                            </span>
+                            <p class="text-base sm:text-lg text-gray-400 mt-2">Humans executing steps</p>
+                        </div>
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <svg class="w-6 h-6 text-primary rotate-90 sm:rotate-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </div>
+                        <div class="flex-1 text-center sm:text-right">
+                            <span class="inline-flex items-center gap-1.5 text-green-400 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                After
+                            </span>
+                            <p class="text-base sm:text-lg text-white font-medium mt-2">Humans setting intent, AI executing tasks</p>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll stagger-2 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 group hover:border-primary/20 transition-colors">
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="inline-flex items-center gap-1.5 text-red-400/60 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                Before
+                            </span>
+                            <p class="text-base sm:text-lg text-gray-400 mt-2">Processes designed around system constraints</p>
+                        </div>
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <svg class="w-6 h-6 text-primary rotate-90 sm:rotate-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </div>
+                        <div class="flex-1 text-center sm:text-right">
+                            <span class="inline-flex items-center gap-1.5 text-green-400 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                After
+                            </span>
+                            <p class="text-base sm:text-lg text-white font-medium mt-2">Processes designed to be agent-executable & auditable</p>
+                        </div>
+                    </div>
+
+                    <div class="animate-on-scroll stagger-3 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 group hover:border-primary/20 transition-colors">
+                        <div class="flex-1 text-center sm:text-left">
+                            <span class="inline-flex items-center gap-1.5 text-red-400/60 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                Before
+                            </span>
+                            <p class="text-base sm:text-lg text-gray-400 mt-2">"Better tools"</p>
+                        </div>
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                            <svg class="w-6 h-6 text-primary rotate-90 sm:rotate-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </div>
+                        <div class="flex-1 text-center sm:text-right">
+                            <span class="inline-flex items-center gap-1.5 text-green-400 text-xs font-mono uppercase tracking-wider">
+                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4"/></svg>
+                                After
+                            </span>
+                            <p class="text-base sm:text-lg text-white font-medium mt-2">A fundamentally different way of working</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Key Message -->
+                <div class="animate-on-scroll max-w-4xl mx-auto">
+                    <div class="relative rounded-3xl overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/15 via-accent/10 to-cyan-500/15"></div>
+                        <div class="absolute inset-0 pattern-dots opacity-50"></div>
+                        <div class="relative p-10 sm:p-14 text-center">
+                            <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mx-auto mb-8">
+                                <svg class="w-8 h-8 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
+                            </div>
+                            <p class="text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug">
+                                The future of work is not humans <span class="text-red-400">OR</span> AI.<br>
+                                It's humans <span class="text-primary">AND</span> AI agents collaborating —<br>
+                                <span class="text-gray-500 font-light text-xl sm:text-2xl lg:text-3xl mt-2 block">and many routine steps simply disappearing.</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- ==================== CLOSING / CONTACT SECTION ==================== -->
+        <section id="contact" class="py-28 sm:py-36 relative">
+            <div class="section-divider mb-28 sm:mb-36"></div>
+
+            <!-- Background decoration -->
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-t from-primary/5 to-transparent rounded-full blur-3xl"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+                <span class="animate-on-scroll inline-flex items-center gap-2 text-primary text-sm font-mono tracking-widest uppercase mb-6">
+                    <span class="w-8 h-px bg-primary"></span>
+                    Closing
+                    <span class="w-8 h-px bg-primary"></span>
+                </span>
+
+                <div class="animate-on-scroll stagger-1 mb-16">
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-8">
+                        Ford saw beyond<br><span class="gradient-text">faster horses</span>.<br>
+                        <span class="mt-2 block">Jobs stood at the</span>
+                        <span class="gradient-text">intersection</span><br>
+                        <span class="block">of technology and</span>
+                        <span class="block">the liberal arts.</span>
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed mt-8">
+                        I've spent my career learning to do both — and at Bosch, I have the opportunity to prove it.
+                    </p>
+                </div>
+
+                <div class="animate-on-scroll stagger-2">
+                    <p class="text-xl sm:text-2xl text-gray-300 font-light mb-12 leading-relaxed">
+                        I'm happy to go deeper on any project —<br class="hidden sm:block">
+                        or discuss how I can contribute to deliver a visible, high-impact win.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="mailto:he.sun@de.bosch.com" class="group inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-primary to-accent rounded-2xl font-semibold text-lg hover:shadow-2xl hover:shadow-primary/25 transition-all hover:scale-105 active:scale-95">
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+                            Let's Talk
+                            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                        </a>
+                    </div>
+
+                    <!-- Email display -->
+                    <div class="mt-8">
+                        <span class="text-gray-600 font-mono text-sm">he.sun@de.bosch.com</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="py-10 border-t border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 ">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-xs">HS</div>
+                        <div>
+                            <span class="text-gray-400 text-sm block">He SUN</span>
+                            <span class="text-gray-600 text-xs font-mono">AI Solution Architect</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <span class="text-gray-600 text-xs font-mono"></span>
+                        <span class="text-gray-700 text-xs">© 2026</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // ==================== PARTICLES ====================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.documentElement.scrollHeight;
+        }
+        resizeCanvas();
+
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(resizeCanvas, 200);
+        });
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.25;
+                this.speedY = (Math.random() - 0.5) * 0.25;
+                this.opacity = Math.random() * 0.25 + 0.05;
+                this.hue = Math.random() > 0.5 ? 199 : 262;
+                this.life = Math.random() * 1000 + 500;
+                this.maxLife = this.life;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.life--;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+
+                if (this.life <= 0) this.reset();
+            }
+            draw() {
+                const fadeRatio = Math.min(this.life / this.maxLife, (this.maxLife - this.life) / 100);
+                const alpha = this.opacity * Math.min(fadeRatio * 3, 1);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${this.hue}, 80%, 60%, ${alpha})`;
+                ctx.fill();
+            }
+        }
+
+        // Adaptive particle count based on screen size
+        const particleCount = window.innerWidth < 768 ? 40 : 80;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            const maxDist = 120;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq < maxDist * maxDist) {
+                        const distance = Math.sqrt(distSq);
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(14, 165, 233, ${0.04 * (1 - distance / maxDist)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+            animationId = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // Pause particles when tab is not visible
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cancelAnimationFrame(animationId);
+            } else {
+                animateParticles();
+            }
+        });
+
+        // ==================== TYPEWRITER EFFECT ====================
+        const typewriterPhrases = [
+            "Turning AI breakthroughs into business outcomes.",
+            "From GPT-4o release to board approval in < 2 months.",
+            "€250,000 annual savings. Start from One person. One prototype.",
+            "AI-native process design, not AI-added.",
+        ];
+
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typewriterDelay = 60;
+        const typewriterEl = document.getElementById('typewriterText');
+
+        function typeWriter() {
+            const currentPhrase = typewriterPhrases[phraseIndex];
+
+            if (isDeleting) {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typewriterDelay = 30;
+            } else {
+                typewriterEl.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typewriterDelay = 50 + Math.random() * 40;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                typewriterDelay = 2500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % typewriterPhrases.length;
+                typewriterDelay = 400;
+            }
+
+            setTimeout(typeWriter, typewriterDelay);
+        }
+
+        // Start typewriter after hero loads
+        setTimeout(typeWriter, 1500);
+
+        // ==================== SCROLL ANIMATIONS ====================
+        const observerOptions = {
+            threshold: 0.08,
+            rootMargin: '0px 0px -60px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ==================== SKILL BAR ANIMATION ====================
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.skill-bar-fill');
+                    fills.forEach((fill, index) => {
+                        setTimeout(() => {
+                            const width = fill.dataset.width;
+                            fill.style.transform = `scaleX(${width / 100})`;
+                            fill.classList.add('animate');
+                        }, index * 150);
+                    });
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.3 });
+
+        document.querySelectorAll('.skill-bar').forEach(bar => {
+            const container = bar.closest('.glass');
+            if (container && !container.dataset.skillObserved) {
+                container.dataset.skillObserved = 'true';
+                skillObserver.observe(container);
+            }
+        });
+
+        // ==================== COUNTER ANIMATION ====================
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.counted) {
+                    entry.target.dataset.counted = 'true';
+                    const target = parseInt(entry.target.dataset.target);
+                    const suffix = entry.target.dataset.suffix || '';
+                    const prefix = entry.target.dataset.prefix || '';
+                    const duration = 2200;
+                    const start = performance.now();
+
+                    function updateCounter(currentTime) {
+                        const elapsed = currentTime - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        // Ease out cubic
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const current = Math.floor(eased * target);
+
+                        if (target >= 1000) {
+                            entry.target.textContent = prefix + current.toLocaleString() + suffix;
+                        } else {
+                            entry.target.textContent = prefix + current + suffix;
+                        }
+
+                        if (progress < 1) {
+                            requestAnimationFrame(updateCounter);
+                        }
+                    }
+                    requestAnimationFrame(updateCounter);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // ==================== PROGRESS BAR ====================
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                    const scrolled = (winScroll / height) * 100;
+                    document.getElementById('progressBar').style.width = scrolled + '%';
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // ==================== NAVBAR BEHAVIOR ====================
+        let lastScroll = 0;
+        const navbar = document.getElementById('navbar');
+        let navTicking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!navTicking) {
+                requestAnimationFrame(() => {
+                    const currentScroll = window.pageYOffset;
+
+                    // Add/remove background
+                    if (currentScroll > 80) {
+                        navbar.style.background = 'rgba(2, 6, 23, 0.6)';
+                        navbar.style.backdropFilter = 'blur(20px)';
+                        navbar.style.webkitBackdropFilter = 'blur(20px)';
+                    } else {
+                        navbar.style.background = 'transparent';
+                        navbar.style.backdropFilter = 'none';
+                        navbar.style.webkitBackdropFilter = 'none';
+                    }
+
+                    // Hide/show on scroll direction
+                    if (currentScroll > lastScroll && currentScroll > 300) {
+                        navbar.style.transform = 'translateY(-100%)';
+                    } else {
+                        navbar.style.transform = 'translateY(0)';
+                    }
+
+                    lastScroll = currentScroll;
+                    navTicking = false;
+                });
+                navTicking = true;
+            }
+        });
+
+        // ==================== ACTIVE NAV LINK ====================
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.remove('nav-active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('nav-active');
+                        }
+                    });
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '-20% 0px -60% 0px'
+        });
+
+        sections.forEach(section => navObserver.observe(section));
+
+        // ==================== MOBILE MENU ====================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+
+            // Prevent body scroll when menu is open
+            document.body.style.overflow = menuOpen ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('.mobile-link, #mobileMenu a[href="#contact"]').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Close menu on outside click
+        document.addEventListener('click', (e) => {
+            if (menuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ==================== SMOOTH SCROLL ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== CARD SPOTLIGHT EFFECT ====================
+        document.querySelectorAll('.card-spotlight').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--spotlight-x', `${x}px`);
+                card.style.setProperty('--spotlight-y', `${y}px`);
+
+                const afterEl = card.querySelector('::after');
+                card.style.background = `
+                    radial-gradient(circle 150px at ${x}px ${y}px, rgba(14,165,233,0.06), transparent 70%),
+                    rgba(15, 23, 42, 0.6)
+                `;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'rgba(15, 23, 42, 0.6)';
+            });
+        });
+
+        // ==================== RESIZE CANVAS ON CONTENT CHANGE ====================
+        const resizeObserver = new ResizeObserver(() => {
+            resizeCanvas();
+        });
+        resizeObserver.observe(document.body);
+
+        // ==================== KEYBOARD NAVIGATION ====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menuOpen) {
+                menuOpen = false;
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // ==================== PREFERS REDUCED MOTION ====================
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            // Disable particle animation
+            cancelAnimationFrame(animationId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Make all scroll animations visible immediately
+            document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right, .animate-scale').forEach(el => {
+                el.style.transition = 'none';
+                el.classList.add('visible');
+            });
+
+            // Show all skill bars immediately
+            document.querySelectorAll('.skill-bar-fill').forEach(fill => {
+                fill.style.transition = 'none';
+                fill.style.transform = `scaleX(${fill.dataset.width / 100})`;
+            });
+        }
+
+        console.log('%c🚀 Built by He SUN — AI Solution Architect', 'color: #0ea5e9; font-size: 14px; font-weight: bold;');
+    </script>
+</body>
+</html>
